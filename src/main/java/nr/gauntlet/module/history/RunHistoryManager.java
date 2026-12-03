@@ -322,7 +322,6 @@ public class RunHistoryManager
 			int totalRuns = history.size();
 			long successRuns = history.stream().filter(r -> "SUCCESS".equals(r.getOutcomeDisplay())).count();
 			long deathRuns = history.stream().filter(r -> "DEATH".equals(r.getOutcomeDisplay())).count();
-			long teleportRuns = history.stream().filter(r -> "TELEPORT".equals(r.getOutcomeDisplay())).count();
 			long corrupted = history.stream().filter(RunStats::isCorrupted).count();
 
 			double avgTicks = history.stream().mapToInt(RunStats::getTotalTicks).average().orElse(0);
@@ -369,8 +368,7 @@ public class RunHistoryManager
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Total Runs</div><div class=\"stat-value\">%d</div></div>\n", totalRuns));
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Success</div><div class=\"stat-value\" style=\"color: #4CAF50;\">%d</div></div>\n", successRuns));
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Deaths</div><div class=\"stat-value\" style=\"color: #f44336;\">%d</div></div>\n", deathRuns));
-			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Teleports</div><div class=\"stat-value\" style=\"color: #FF9800;\">%d</div></div>\n", teleportRuns));
-			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Corrupted</div><div class=\"stat-value\" style=\"color: #9C27B0;\">%d</div></div>\n", corrupted));
+			//writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Corrupted</div><div class=\"stat-value\" style=\"color: #9C27B0;\">%d</div></div>\n", corrupted));
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Avg Ticks</div><div class=\"stat-value\">%.0f</div></div>\n", avgTicks));
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Avg Efficiency</div><div class=\"stat-value\">%.1f%%</div></div>\n", avgEfficiency));
 			writer.write(String.format("<div class=\"stat-box\"><div class=\"stat-label\">Avg DPS Given</div><div class=\"stat-value\">%.2f</div></div>\n", avgDpsGiven));

@@ -145,6 +145,7 @@ public final class BossModule implements Module
 
 	private boolean isCorrupted;
 	private boolean inBossFight;
+	private int hunlefDeathTick = 0;
 
 	// Tracking state
 	private boolean isHunllefMaging = false;
@@ -189,8 +190,7 @@ public final class BossModule implements Module
 		// If fight is still active, player teleported out or left early
 		if (inBossFight && statsTracker.getCurrentRun() != null)
 		{
-			statsTracker.finishRun(false, "TELEPORT");
-			historyManager.addRun(statsTracker.getCurrentRun());
+			statsTracker.reset();
 		}
 
 		eventBus.unregister(this);
@@ -234,16 +234,7 @@ public final class BossModule implements Module
 		}
 		else if (event.getActor() == hunllef)
 		{
-			// Boss died - finish run with success
-			log.debug("Hunllef died! Finishing successful run.");
-			inBossFight = false;
-			
-			if (statsTracker.getCurrentRun() != null)
-			{
-				statsTracker.finishRun(true, "SUCCESS");
-				log.debug("Saving successful run with {} ticks", statsTracker.getCurrentRun().getTotalTicks());
-				historyManager.addRun(statsTracker.getCurrentRun());
-			}
+			hunlefDeathTick = client.getTickCount();
 		}
 	}
 
@@ -253,6 +244,21 @@ public final class BossModule implements Module
 		if (!inBossFight)
 		{
 			return;
+		}
+
+		if (hunlefDeathTick != 0 && client.getTickCount() > hunlefDeathTick)
+		{
+			// Boss died - finish run with success
+			log.debug("Hunllef died! Finishing successful run.");
+			hunlefDeathTick = 0;
+			inBossFight = false;
+
+			if (statsTracker.getCurrentRun() != null)
+			{
+				statsTracker.finishRun(true, "SUCCESS");
+				log.debug("Saving successful run with {} ticks", statsTracker.getCurrentRun().getTotalTicks());
+				historyManager.addRun(statsTracker.getCurrentRun());
+			}
 		}
 
 		statsTracker.onTick();
@@ -366,30 +372,6 @@ public final class BossModule implements Module
 			// Damage dealt to boss
 			int damage = event.getHitsplat().getAmount();
 			statsTracker.onDamageDealt(damage);
-		}
-	}
-
-	@Subscribe
-	public void onChatMessage(final ChatMessage event)
-	{
-		if (!inBossFight || event.getType() != ChatMessageType.GAMEMESSAGE)
-		{
-			return;
-		}
-
-		String message = event.getMessage();
-
-		// Detect teleport messages
-		if (message.contains("You teleport") ||
-			message.contains("You step through the portal") ||
-			message.contains("You exit the Gauntlet"))
-		{
-			inBossFight = false;
-			if (statsTracker.getCurrentRun() != null)
-			{
-				statsTracker.finishRun(false, "TELEPORT");
-				historyManager.addRun(statsTracker.getCurrentRun());
-			}
 		}
 	}
 

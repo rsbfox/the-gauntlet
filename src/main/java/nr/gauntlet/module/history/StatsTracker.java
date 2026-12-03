@@ -205,6 +205,7 @@ public class StatsTracker
 		currentRun.setCompleted(completed);
 		currentRun.setOutcome(outcome);
 		// usedTicks = totalTicks - lostTicks (matching original calculation)
+		currentRun.setLostTicks(currentRun.getLostTicks() + currentRun.getWrongAttackStyle() * 4);
 		currentRun.setUsedTicks(tickCount - currentRun.getLostTicks());
 
 		// Calculate DPS

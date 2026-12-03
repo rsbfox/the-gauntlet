@@ -65,7 +65,7 @@ public class RunStats
 	// Run metadata
 	private boolean isCorrupted;
 	private boolean completed;
-	private String outcome; // "SUCCESS", "DEATH", "TELEPORT"
+	private String outcome; // "SUCCESS", "DEATH"
 
 	/**
 	 * Format time in MM:SS

@@ -206,10 +206,10 @@ public class HistoryPanel extends PluginPanel
 			try
 			{
 				LinkBrowser.browse(file.toURI().toString());
-				JOptionPane.showMessageDialog(this,
+				/*JOptionPane.showMessageDialog(this,
 					"Exported to: " + file.getAbsolutePath() + "\n\nOpening in browser...",
 					"Export Successful",
-					JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.INFORMATION_MESSAGE);*/
 			}
 			catch (Exception e)
 			{
@@ -268,9 +268,8 @@ public class HistoryPanel extends PluginPanel
 		int totalRuns = history.size();
 		long successRuns = history.stream().filter(r -> "SUCCESS".equals(r.getOutcomeDisplay())).count();
 		long deathRuns = history.stream().filter(r -> "DEATH".equals(r.getOutcomeDisplay())).count();
-		long teleportRuns = history.stream().filter(r -> "TELEPORT".equals(r.getOutcomeDisplay())).count();
-		statsLabel.setText(String.format("<html><center>Total: %d | Successes: %d | Deaths: %d | Teleports: %d</center></html>",
-			totalRuns, successRuns, deathRuns, teleportRuns));
+		statsLabel.setText(String.format("<html><center>Total: %d | Successes: %d | Deaths: %d</center></html>",
+			totalRuns, successRuns, deathRuns));
 
 		// Find personal best (successful corrupted runs)
 		RunStats personalBest = history.stream()
@@ -281,12 +280,12 @@ public class HistoryPanel extends PluginPanel
 		if (personalBest != null)
 		{
 			double minutes = personalBest.getTotalTicks() * 0.6 / 60.0;
-			personalBestLabel.setText(String.format("🏆 Personal Best (CG): %d ticks (%.1f min) | %.1f%% efficiency",
+			personalBestLabel.setText(String.format("Personal Best (CG): %d ticks (%.1f min) | %.1f%% efficiency",
 				personalBest.getTotalTicks(), minutes, personalBest.getEfficiency()));
 		}
 		else
 		{
-			personalBestLabel.setText("🏆 No successful corrupted runs yet");
+			personalBestLabel.setText("No successful corrupted runs yet");
 		}
 
 		// Update card view - show most recent runs first
@@ -313,8 +312,7 @@ public class HistoryPanel extends PluginPanel
 		
 		String outcome = run.getOutcomeDisplay();
 		Color outcomeColor = outcome.equals("SUCCESS") ? new Color(76, 175, 80) :
-											outcome.equals("TELEPORT") ? new Color(255, 193, 7) :
-											new Color(244, 67, 54);
+			new Color(244, 67, 54);
 		
 		Date runDate = new Date(run.getDate());
 		SimpleDateFormat timeFormat = new SimpleDateFormat("MMM dd HH:mm");
@@ -323,7 +321,7 @@ public class HistoryPanel extends PluginPanel
 		card.add(createRow("Date", timeFormat.format(runDate), Color.LIGHT_GRAY, Color.white));
 		
 		// Row 2: Ticks/Eff
-		String ticksEff = String.format("%d ticks  •  %.0f%%", run.getTotalTicks(), run.getEfficiency());
+		String ticksEff = String.format("%d ticks    %.0f%%", run.getTotalTicks(), run.getEfficiency());
 		card.add(createRow("Ticks/Eff", ticksEff, Color.LIGHT_GRAY, Color.white));
 		
 		// Row 3: Type
